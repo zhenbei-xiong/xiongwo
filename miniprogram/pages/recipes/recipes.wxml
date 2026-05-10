@@ -1,0 +1,43 @@
+<!-- 📖 熊熊菜谱库 -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜搜布布一二有什么菜…"value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 酱汁筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-chip {{filterSauce === '' ? 'active' : ''}}" bindtap="setFilter" data-key="">
+      <text>🍯 全部</text>
+    </view>
+    <view wx:for="{{sauceList}}" wx:key="*this" class="filter-chip {{filterSauce === item ? 'active' : ''}}" bindtap="setFilter" data-key="{{item}}">
+      <text>{{item}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 菜谱列表 -->
+  <view wx:if="{{recipes.length > 0}}">
+    <view wx:for="{{recipes}}" wx:key="_id" class="recipe-item" bindtap="goDetail" data-id="{{item._id}}" style="animation: fadeUp 0.{{index + 1}}s ease-out;">
+      <view class="row-between">
+        <view class="flex-1">
+          <text class="r-name">🍽 {{item.name}}</text>
+          <view class="mt-8">
+            <text class="tag tag-green">⏱ {{item.cookTime}}分钟</text>
+            <text class="tag tag-brown">{{item.sauceName}}</text>
+            <text wx:if="{{item.cookable}}" class="tag tag-warm ml-8">✨ 可做</text>
+          </view>
+        </view>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-xl" />
+    <text class="text">还没有菜谱哦</text>
+    <navigator url="/pages/settings/settings" class="btn-warm mt-16">📥 前往设置导入</navigator>
+  </view>
+</view>

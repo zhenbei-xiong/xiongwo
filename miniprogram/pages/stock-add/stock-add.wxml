@@ -1,0 +1,42 @@
+<!-- 🛒 熊熊采购入库 -->
+<view class="container">
+  <!-- 已选 -->
+  <view wx:if="{{selected.length > 0}}" class="card selected-card">
+    <text class="card-title">🛒 布布一二购物车</text>
+    <view wx:for="{{selected}}" wx:key="index" class="sel-item" style="animation: slideInRight 0.{{index + 2}}s ease-out;">
+      <view class="row-between">
+        <text class="sel-name">🥬 {{item.name}}</text>
+        <text class="sel-amount">{{item.amount}} {{item.unit}}</text>
+        <text class="sel-remove" bindtap="removeItem" data-index="{{index}}">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速录入 -->
+  <view class="card">
+    <text class="card-title">🔍 找找食材</text>
+    <view class="search-box mb-16">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="输入食材名…" value="{{keyword}}" bindinput="onSearch" />
+    </view>
+
+    <view wx:if="{{filteredIngredients.length > 0}}" class="ing-list">
+      <view wx:for="{{filteredIngredients}}" wx:key="_id" class="ing-opt" bindtap="selectIngredient" data-id="{{item._id}}" data-name="{{item.name}}" data-unit="{{item.defaultUnit}}">
+        <text class="ing-opt-name">{{item.name}}</text>
+        <text class="tag tag-green">{{item.category}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{keyword && filteredIngredients.length === 0}}" class="no-match">
+      <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-lg" />
+      <text class="text">没找到"{{keyword}}"</text>
+      <button class="btn-warm mt-16" bindtap="createNew">✨ 创建新食材 "{{keyword}}"</button>
+    </view>
+  </view>
+
+  <view wx:if="{{selected.length > 0}}" class="bottom-bar" style="padding-bottom:calc(20rpx + env(safe-area-inset-bottom));">
+    <button class="btn-primary" style="flex:1;" bindtap="submit">
+      确认入库 ({{selected.length}} 种)
+    </button>
+  </view>
+</view>

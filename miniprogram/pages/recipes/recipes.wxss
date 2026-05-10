@@ -1,0 +1,51 @@
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  margin-bottom: 16rpx;
+}
+.search-box {
+  flex: 1;
+  background: #FFF;
+  border-radius: 40rpx;
+  padding: 14rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+}
+.search-icon { font-size: 30rpx; }
+.search-input { flex: 1; font-size: 28rpx; }
+
+.filter-scroll { white-space: nowrap; padding: 4rpx 24rpx 16rpx; }
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4rpx;
+  padding: 12rpx 24rpx;
+  margin-right: 12rpx;
+  background: #FFF;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #888;
+  border: 1rpx solid #EEE;
+  transition: all 0.2s;
+}
+.filter-chip.active {
+  background: #7BC86C;
+  color: #FFF;
+  border-color: #7BC86C;
+  box-shadow: 0 4rpx 12rpx rgba(123,200,108,0.25);
+}
+
+.recipe-item {
+  background: #FFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin: 0 24rpx 14rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.03);
+  transition: background 0.15s;
+}
+.recipe-item:active { background: #FAFDF8; }
+.r-name { font-size: 30rpx; font-weight: 600; color: #333; }
+.arrow { font-size: 36rpx; color: #DDD; margin-left: 16rpx; }

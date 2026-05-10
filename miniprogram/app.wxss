@@ -1,0 +1,194 @@
+/* ====== 熊熊乐园主题 · 全局样式 ====== */
+page {
+  --green: #7BC86C;
+  --green-dark: #4A8C3F;
+  --green-light: #E8F7E4;
+  --green-bg: #F4FBF2;
+  --white: #FFFFFF;
+  --warm: #FFD93D;
+  --brown: #C49A6C;
+  --brown-light: #F5EDE3;
+  --gray: #999;
+  --text: #444;
+  --radius: 24rpx;
+
+  background: var(--green-bg);
+  font-size: 28rpx;
+  color: var(--text);
+  font-family: -apple-system, "PingFang SC", sans-serif;
+}
+
+/* ---- 卡片 ---- */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 28rpx;
+  margin: 0 24rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(123, 200, 108, 0.08);
+  animation: fadeUp 0.35s ease-out;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin-bottom: 18rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+/* ---- 按钮 ---- */
+.btn-primary {
+  background: linear-gradient(135deg, #7BC86C, #5BA84C);
+  color: #FFF;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 18rpx 40rpx;
+  border: none;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 6rpx 18rpx rgba(123, 200, 108, 0.3);
+}
+.btn-primary:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(123, 200, 108, 0.2);
+}
+
+.btn-xs {
+  background: #7BC86C;
+  color: #FFF;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  padding: 8rpx 20rpx;
+  border: none;
+  font-weight: 500;
+}
+
+.btn-sm {
+  padding: 10rpx 24rpx !important;
+  font-size: 24rpx !important;
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--green);
+  border: 2rpx solid var(--green);
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  padding: 14rpx 32rpx;
+  transition: background 0.15s;
+}
+.btn-outline:active { background: var(--green-light); }
+
+.btn-warm {
+  background: linear-gradient(135deg, #FFD93D, #FFC107);
+  color: #5D4037;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  padding: 18rpx 40rpx;
+  border: none;
+  font-weight: 600;
+  box-shadow: 0 6rpx 18rpx rgba(255, 217, 61, 0.3);
+  transition: transform 0.15s;
+}
+.btn-warm:active { transform: scale(0.95); }
+
+/* ---- 标签 ---- */
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.tag-green  { background: #E8F7E4; color: #4A8C3F; }
+.tag-orange { background: #FFF3E0; color: #E67E22; }
+.tag-blue   { background: #E3F2FD; color: #1976D2; }
+.tag-red    { background: #FFEBEE; color: #D32F2F; }
+.tag-warm   { background: #FFF8E1; color: #F57F17; }
+.tag-brown  { background: #F5EDE3; color: #8D6E63; }
+
+/* ---- 空状态 ---- */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 40rpx;
+  color: var(--gray);
+  animation: fadeUp 0.5s ease-out;
+}
+.empty-state .bear {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  animation: bounce 2s infinite;
+}
+.empty-state .text {
+  font-size: 28rpx;
+  color: #AAA;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+/* ---- 布局工具 ---- */
+.container { padding: 20rpx 0; padding-bottom: calc(24rpx + env(safe-area-inset-bottom)); }
+
+.row { display: flex; align-items: center; }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-1 { flex: 1; }
+
+.mt-8  { margin-top: 8rpx; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mb-8  { margin-bottom: 8rpx; }
+.mb-16 { margin-bottom: 16rpx; }
+.mb-24 { margin-bottom: 24rpx; }
+.ml-8  { margin-left: 8rpx; }
+.ml-16 { margin-left: 16rpx; }
+.mr-8  { margin-right: 8rpx; }
+
+/* ---- 动画 ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16rpx); }
+}
+@keyframes softPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(40rpx); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ---- 布布一二熊形象 ---- */
+.mascot-img { width: 80rpx; height: 80rpx; display: inline-block; vertical-align: middle; }
+.mascot-img-lg { width: 120rpx; height: 120rpx; display: inline-block; vertical-align: middle; }
+.mascot-img-xl { width: 160rpx; height: 160rpx; display: block; margin: 0 auto; }
+.mascot-img-sm { width: 56rpx; height: 56rpx; display: inline-block; vertical-align: middle; }
+.mascot-img-xs { width: 40rpx; height: 40rpx; display: inline-block; vertical-align: middle; }
+
+.section-header {
+  padding: 16rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.nav-bear {
+  font-size: 36rpx;
+  margin-right: 6rpx;
+}
+
+/* ---- 响应式性能优化 ---- */
+.card, .btn-primary, .btn-outline, .btn-warm {
+  will-change: transform;
+}

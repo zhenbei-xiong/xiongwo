@@ -1,0 +1,56 @@
+.tab-row {
+  display: flex;
+  background: #FFF;
+  border-radius: 30rpx;
+  padding: 6rpx;
+  margin: 0 24rpx 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  font-size: 26rpx;
+  color: #999;
+  border-radius: 26rpx;
+  transition: all 0.25s;
+}
+.tab-item.active {
+  background: #7BC86C;
+  color: #FFF;
+  font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(123,200,108,0.25);
+}
+
+.hint { font-size: 22rpx; color: #BBB; display: block; margin-bottom: 12rpx; }
+
+.import-area {
+  background: #FAFAFA;
+  border-radius: 18rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  min-height: 360rpx;
+  width: 100%;
+  box-sizing: border-box;
+  line-height: 42rpx;
+}
+.count-text { font-size: 22rpx; color: #CCC; }
+
+.preview-item {
+  background: #FAFDF8;
+  border-radius: 16rpx;
+  padding: 18rpx;
+  margin-bottom: 12rpx;
+  border-left: 6rpx solid #7BC86C;
+}
+.pv-name { font-size: 28rpx; font-weight: 600; color: #333; }
+.pv-ings { display: flex; flex-wrap: wrap; gap: 6rpx; }
+.pv-ing {
+  padding: 4rpx 12rpx;
+  background: #E8F7E4;
+  border-radius: 10rpx;
+  font-size: 22rpx;
+  color: #4A8C3F;
+}
+.err-item { padding: 14rpx; background: #FFF0F0; border-radius: 12rpx; font-size: 24rpx; color: #D32F2F; }
+.warn-text { font-size: 22rpx; color: #FF8F00; display: block; }

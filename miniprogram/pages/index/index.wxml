@@ -1,0 +1,67 @@
+<!-- 🐻 熊熊推荐 · 首页 -->
+<view class="container">
+
+  <!-- 布布一二熊问候 -->
+  <view class="bear-greeting">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="bear-avatar-gif" />
+    <view class="greeting-text">
+      <text class="greeting-hi">布布一二提醒你吃饭啦~</text>
+      <text class="greeting-sub">看看今天能做点啥好吃的</text>
+    </view>
+  </view>
+
+  <!-- 可做菜谱 -->
+  <view class="card">
+    <text class="card-title">🍳 今日可做 <text class="count-badge">{{cookable.length}}</text> 道</text>
+
+    <view wx:if="{{loading}}" class="loading-area">
+      <image src="{{mascotSrc}}" mode="aspectFit" class="loading-bear-gif" />
+      <text class="loading-text">布布一二正在帮你找菜谱…</text>
+    </view>
+
+    <view wx:elif="{{cookable.length === 0}}">
+      <view class="empty-inline">
+        <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-lg" />
+        <text class="text">唔…食材不够做一道完整的菜呢</text>
+      </view>
+      <view wx:if="{{almost.length > 0}}" class="mt-24">
+        <text class="card-title" style="font-size:28rpx;">💡 差一丢丢就能做</text>
+        <view wx:for="{{almost}}" wx:key="_id" class="almost-card" style="animation: fadeUp 0.{{index + 3}}s ease-out;">
+          <view class="row-between mb-8">
+            <text class="almost-name">🍽 {{item.name}}</text>
+            <text class="tag tag-orange">{{item.cookTime}}分钟</text>
+          </view>
+          <text class="missing-hint">还缺：</text>
+          <text wx:for="{{item.missing}}" wx:key="ingredientId" class="missing-item">{{item.name}} ×{{item.need - item.have}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else>
+      <view wx:for="{{cookable}}" wx:key="_id" class="recipe-card" bindtap="goDetail" data-id="{{item._id}}" style="animation: fadeUp 0.{{index + 2}}s ease-out;">
+        <view class="row-between">
+          <view class="flex-1">
+            <text class="recipe-name">🍽 {{item.name}}</text>
+            <view class="mt-8">
+              <text class="tag tag-green">⏱ {{item.cookTime}}分钟</text>
+              <text class="tag tag-brown ml-8">{{item.sauceName}}</text>
+            </view>
+          </view>
+          <button class="btn-primary btn-sm btn-done" catchtap="doConsume" data-id="{{item._id}}">我做了</button>
+        </view>
+      </view>
+
+      <!-- 熊熊套餐 -->
+      <view wx:if="{{combo.length > 0}}" class="combo-box mt-24">
+        <text class="card-title">布布一二推荐套餐</text>
+        <view wx:for="{{combo}}" wx:key="_id" class="combo-item">
+          <text class="combo-icon">{{index === 0 ? '🥩' : (index === 1 ? '🥬' : '🍚')}}</text>
+          <text>{{item.name}}</text>
+          <text class="tag tag-green ml-8">{{item.cookTime}}分钟</text>
+        </view>
+        <text class="combo-time">⏱ 总耗时约 {{comboTime}} 分钟</text>
+      </view>
+    </view>
+  </view>
+
+</view>

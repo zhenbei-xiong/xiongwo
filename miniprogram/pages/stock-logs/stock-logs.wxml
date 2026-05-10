@@ -1,0 +1,44 @@
+<!-- 📋 熊熊记账本 -->
+<view class="container">
+  <view class="filter-row">
+    <picker mode="selector" range="{{typeOptions}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="filter-btn">
+        <text>{{typeOptions[typeIndex]}}</text>
+      </view>
+    </picker>
+    <picker mode="date" value="{{startTime}}" bindchange="onStartChange">
+      <view class="filter-btn">
+        <text>{{startTime || '📅 开始'}}</text>
+      </view>
+    </picker>
+    <picker mode="date" value="{{endTime}}" bindchange="onEndChange">
+      <view class="filter-btn">
+        <text>{{endTime || '📅 结束'}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <view wx:if="{{logs.length > 0}}">
+    <view wx:for="{{logs}}" wx:key="_id" class="log-item" style="animation: fadeUp 0.{{index + 1}}s ease-out;">
+      <view class="log-dot {{item.type === 'in' ? 'in' : 'out'}}"></view>
+      <view class="flex-1 ml-16">
+        <view class="row-between">
+          <text class="log-name">{{item.ingredientName}}</text>
+          <text class="log-amount {{item.type === 'in' ? 'in' : 'out'}}">
+            {{item.type === 'in' ? '+' : ''}}{{item.changeAmount}}
+          </text>
+        </view>
+        <view class="row-between mt-4">
+          <text class="log-extra">{{item.recipeName || item.remark || (item.type === 'in' ? '入库' : '出库')}}</text>
+          <text class="log-time">{{item.timeText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-xl" />
+    <text class="text">还没有流水记录</text>
+    <text class="text" style="font-size:24rpx;color:#CCC;">入库或消耗食材后这里就会显示啦</text>
+  </view>
+</view>

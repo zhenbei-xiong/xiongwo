@@ -1,0 +1,31 @@
+.selected-card { background: #FAFDF8; }
+.sel-item { padding: 14rpx 0; border-bottom: 1rpx solid #E8F7E4; }
+.sel-name { font-size: 28rpx; color: #333; }
+.sel-amount { font-size: 28rpx; color: #7BC86C; font-weight: 700; }
+.sel-remove { font-size: 30rpx; color: #FF8A80; padding: 4rpx 12rpx; }
+
+.search-box {
+  background: #F5F5F5;
+  border-radius: 40rpx;
+  padding: 14rpx 24rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+.search-icon { font-size: 28rpx; }
+.search-input { flex: 1; font-size: 28rpx; }
+
+.ing-list { max-height: 500rpx; overflow-y: auto; }
+.ing-opt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: background 0.1s;
+}
+.ing-opt:active { background: #FAFDF8; }
+.ing-opt-name { font-size: 28rpx; font-weight: 500; }
+
+.no-match { text-align: center; padding: 40rpx 0; color: #999; }
+.no-match .bear { font-size: 72rpx; display: block; margin-bottom: 12rpx; }

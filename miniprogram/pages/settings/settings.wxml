@@ -1,0 +1,56 @@
+<!-- ⚙ 熊熊设置 -->
+<view class="container">
+  <!-- 预算 -->
+  <view class="card">
+    <text class="card-title">💰 每周预算</text>
+    <view class="row-between">
+      <text class="s-label">布布一二的采购基金</text>
+      <view class="row">
+        <input class="budget-input" type="digit" value="{{weeklyBudget}}" bindinput="onBudgetChange" />
+        <text class="ml-8">元 / 周</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 偏好 -->
+  <view class="card">
+    <text class="card-title">🍽 饮食偏好</text>
+    <view class="mb-16">
+      <text class="s-label">🙅 布布一二不吃的</text>
+      <view class="mt-8">
+        <text wx:for="{{excluded}}" wx:key="*this" class="tag tag-red">{{item}}</text>
+      </view>
+    </view>
+    <view>
+      <text class="s-label">💪 布布一二爱吃的肉类</text>
+      <view class="mt-8">
+        <text wx:for="{{preferredMeat}}" wx:key="*this" class="tag tag-green">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据管理 -->
+  <view class="card">
+    <text class="card-title">🔧 数据管理</text>
+    <view class="row-between mb-16">
+      <text class="s-label">📥 导入菜谱</text>
+      <button class="btn-outline btn-sm" bindtap="goImport">导入</button>
+    </view>
+    <view class="row-between mb-16">
+      <text class="s-label">✅ 数据状态</text>
+      <text style="color:#7BC86C;font-size:24rpx;">{{initialized ? '已就绪 ✨' : '未初始化'}}</text>
+    </view>
+    <view class="row-between">
+      <text class="s-label">🔄 重置数据</text>
+      <button class="btn-reset" bindtap="resetData">重置</button>
+    </view>
+  </view>
+
+  <!-- 关于 -->
+  <view class="card about-card">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="about-bear-gif" />
+    <text class="about-title">布布一二小厨房</text>
+    <text class="about-ver">个人饮食规划助手 v2.0</text>
+    <text class="about-desc">所有菜式均为蒸菜，无需复杂烹饪~</text>
+  </view>
+</view>

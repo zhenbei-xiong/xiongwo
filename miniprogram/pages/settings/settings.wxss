@@ -1,0 +1,28 @@
+.s-label { font-size: 26rpx; color: #555; }
+.budget-input {
+  width: 100rpx;
+  text-align: right;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #7BC86C;
+  border-bottom: 2rpx solid #7BC86C;
+  padding: 4rpx 8rpx;
+}
+
+.btn-reset {
+  padding: 8rpx 20rpx;
+  font-size: 22rpx;
+  color: #FF8A80;
+  border: 1rpx solid #FF8A80;
+  border-radius: 20rpx;
+  background: #FFF;
+}
+
+.about-card {
+  text-align: center;
+  padding: 40rpx 24rpx;
+}
+.about-bear-gif { width: 140rpx; height: 140rpx; display: block; margin: 0 auto 16rpx; animation: bounce 2s infinite; }
+.about-title { font-size: 36rpx; font-weight: 700; color: #4A8C3F; display: block; }
+.about-ver { font-size: 24rpx; color: #BBB; margin-top: 8rpx; display: block; }
+.about-desc { font-size: 24rpx; color: #CCC; margin-top: 12rpx; display: block; }

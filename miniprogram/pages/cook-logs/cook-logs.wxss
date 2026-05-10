@@ -1,0 +1,186 @@
+/* 做菜记录 */
+.container { padding-bottom: 140rpx; }
+
+.cook-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin: 0 24rpx 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(123,200,108,0.06);
+}
+
+.cook-header {
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.cook-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.cook-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.cook-remark {
+  font-size: 24rpx;
+  color: #888;
+  display: block;
+}
+
+.cook-ings {
+  margin-top: 16rpx;
+}
+
+.cook-ings-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+  display: block;
+}
+
+.cook-ing-tag {
+  display: inline-block;
+  background: #F4FBF2;
+  color: #4A8C3F;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  margin: 4rpx 8rpx 4rpx 0;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 28rpx 48rpx;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.picker-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #F4FBF2;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #444;
+}
+
+.picker-box .arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: #aaa;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+/* 表单食材行 */
+.form-ing-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.form-ing-name {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.form-ing-input {
+  width: 100rpx;
+  text-align: center;
+  background: #F4FBF2;
+  border-radius: 8rpx;
+  height: 56rpx;
+  font-size: 26rpx;
+  padding: 0 8rpx;
+}
+
+.form-ing-unit {
+  width: 40rpx;
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+}
+
+.form-ing-del {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  color: #ddd;
+  font-size: 28rpx;
+}
+
+.form-ing-del:active {
+  color: #f66;
+}
+
+.form-ing-name-input {
+  flex: 1;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  height: 56rpx;
+  padding: 0 16rpx;
+  font-size: 26rpx;
+}
+
+.form-ing-amount-input {
+  width: 100rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  height: 56rpx;
+  padding: 0 8rpx;
+  font-size: 26rpx;
+  text-align: center;
+  margin: 0 8rpx;
+}
+
+.remark-input {
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  height: 64rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 28rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -2rpx 16rpx rgba(0,0,0,0.06);
+  display: flex;
+}
+
+.bottom-bar .btn-primary,
+.bottom-bar .btn-outline {
+  margin: 0;
+}

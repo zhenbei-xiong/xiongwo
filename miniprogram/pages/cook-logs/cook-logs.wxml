@@ -1,0 +1,84 @@
+<!-- 🍳 熊熊做菜记录 -->
+<view class="container">
+  <!-- 做菜记录列表 -->
+  <view wx:if="{{logs.length > 0}}">
+    <view wx:for="{{logs}}" wx:key="_id" class="cook-card" style="animation: fadeUp 0.{{index + 1}}s ease-out;">
+      <view class="cook-header">
+        <view class="row-between">
+          <text class="cook-title">🍽 {{item.recipeName || '手动记录'}}</text>
+          <text class="cook-time">{{item.timeText}}</text>
+        </view>
+        <text wx:if="{{item.remark}}" class="cook-remark mt-8">{{item.remark}}</text>
+      </view>
+      <view class="cook-ings">
+        <text class="cook-ings-label">消耗食材：</text>
+        <view wx:for="{{item.ingredients}}" wx:key="ingredientId" class="cook-ing-tag">
+          <text>{{item.name}} {{item.amount}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-xl" />
+    <text class="text">还没有做菜记录</text>
+    <text class="text" style="font-size:24rpx;color:#CCC;">做了好吃的记得来记录哦~</text>
+  </view>
+
+  <!-- 记录按钮 -->
+  <view class="bottom-bar">
+    <button class="btn-outline" style="flex:1;margin-right:16rpx;" bindtap="showQuickConsume">⚡ 快速消耗</button>
+    <button class="btn-primary" style="flex:1;" bindtap="showRecordForm">📝 记录做菜</button>
+  </view>
+</view>
+
+<!-- 记录弹窗 -->
+<view wx:if="{{showForm}}" class="modal-mask" bindtap="closeForm">
+  <view class="modal-card" catchtap="">
+    <text class="card-title">{{editingRecipe ? '📝 记录做菜' : '⚡ 快速消耗食材'}}</text>
+
+    <!-- 选择菜谱（可选） -->
+    <view wx:if="{{!editingRecipe}}" class="mb-16">
+      <text class="hint mb-8">关联菜谱（可选）</text>
+      <picker mode="selector" range="{{recipeNames}}" bindchange="onPickRecipe">
+        <view class="picker-box">
+          <text>{{selectedRecipeName || '点击选择菜谱…'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </picker>
+    </view>
+    <view wx:else class="mb-16">
+      <view class="row-between">
+        <text class="card-title" style="font-size:28rpx;">🍽 {{editingRecipe.name}}</text>
+        <text class="tag tag-green">⏱ {{editingRecipe.cookTime}}分钟</text>
+      </view>
+    </view>
+
+    <!-- 食材消耗 -->
+    <text class="hint mb-8">{{formIngredients.length > 0 ? '调整消耗量（可修改）' : '添加消耗的食材'}}</text>
+    <view wx:for="{{formIngredients}}" wx:key="index" class="form-ing-row">
+      <text class="form-ing-name">{{item.name}}</text>
+      <input class="form-ing-input" type="digit" value="{{item.amount}}" bindinput="onIngAmount" data-index="{{index}}" />
+      <text class="form-ing-unit">{{item.unit}}</text>
+      <text class="form-ing-del" bindtap="removeFormIng" data-index="{{index}}">✕</text>
+    </view>
+
+    <!-- 手动添加食材 -->
+    <view class="row mt-16">
+      <input class="form-ing-name-input" placeholder="食材名" value="{{newIngName}}" bindinput="onNewIngName" />
+      <input class="form-ing-amount-input" type="digit" placeholder="用量" value="{{newIngAmount}}" bindinput="onNewIngAmount" />
+      <text class="form-ing-unit">g</text>
+      <button class="btn-outline btn-sm" bindtap="addFormIng">+</button>
+    </view>
+
+    <!-- 备注 -->
+    <view class="mt-16">
+      <input class="remark-input" placeholder="备注（如：午餐、减半…）" value="{{remark}}" bindinput="onRemark" maxlength="50" />
+    </view>
+
+    <view class="row mt-24" style="gap:16rpx;">
+      <button class="btn-outline" style="flex:1;" bindtap="closeForm">取消</button>
+      <button class="btn-primary" style="flex:1;" bindtap="submitCookLog">确认记录</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,59 @@
+<!-- 🍽 熊熊菜谱详情 -->
+<view class="container" wx:if="{{recipe}}">
+  <!-- 菜谱头 -->
+  <view class="card detail-header">
+    <text class="detail-name">🍽 {{recipe.name}}</text>
+    <view class="mt-16 row">
+      <text class="tag tag-green">⏱ {{recipe.cookTime}} 分钟</text>
+      <text class="tag tag-brown ml-8">🥫 {{recipe.sauceName}}</text>
+      <text wx:if="{{cookable}}" class="tag tag-warm ml-8">✨ 可以做</text>
+      <text wx:else class="tag tag-red ml-8">😿 材料不够</text>
+    </view>
+  </view>
+
+  <!-- 食材清单 -->
+  <view class="card">
+    <text class="card-title">🛒 布布一二备料</text>
+    <view wx:for="{{recipe.ingredients}}" wx:key="ingredientId" class="ing-row">
+      <view class="row-between flex-1">
+        <view class="row">
+          <text class="ing-dot {{item.enough ? 'enough' : 'short'}}">{{item.enough ? '✅' : '❌'}}</text>
+          <text class="ing-name">{{item.name}}</text>
+        </view>
+        <view class="row">
+          <text class="ing-need">需 {{item.amount}}{{item.unit}}</text>
+          <text class="ing-have ml-16">剩 {{item.have || 0}}{{item.unit}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 酱汁 -->
+  <view class="card" wx:if="{{recipe.sauceDetail}}">
+    <text class="card-title">🥫 布布一二秘制酱 — {{recipe.sauceDetail.name}}</text>
+    <view class="sauce-tags">
+      <text wx:for="{{recipe.sauceDetail.ingredients}}" wx:key="*this" class="sauce-chip">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 做法 -->
+  <view class="card" wx:if="{{recipe.steps}}">
+    <text class="card-title">👨‍🍳 布布一二教你做</text>
+    <text class="steps-text">{{recipe.steps}}</text>
+  </view>
+
+  <!-- 底部 -->
+  <view class="bottom-bar">
+    <button wx:if="{{cookable}}" class="btn-primary" style="flex:1;" bindtap="doConsume">
+      我做了！吃掉库存
+    </button>
+    <button wx:else class="btn-disabled" style="flex:1;" disabled>
+      😿 材料不足，快去采购吧
+    </button>
+  </view>
+</view>
+
+<view wx:else class="empty-state">
+  <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-lg" />
+  <text class="text">加载中…</text>
+</view>

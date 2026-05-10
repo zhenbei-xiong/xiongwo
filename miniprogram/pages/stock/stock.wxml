@@ -1,0 +1,52 @@
+<!-- 🧺 熊熊粮仓 -->
+<view class="container">
+  <view class="row-between section-header">
+    <text class="card-title" style="margin:0;">🧺 布布一二粮仓</text>
+    <navigator url="/pages/stock-add/stock-add" class="btn-primary btn-sm">+ 入库</navigator>
+  </view>
+
+  <view wx:if="{{grouped.length > 0}}">
+    <view wx:for="{{grouped}}" wx:key="category" class="category-block" style="animation: fadeUp 0.{{index + 1}}s ease-out;">
+      <view class="category-header">
+        <text class="cat-icon">{{item.category === '谷薯面点' ? '🍞' : (item.category === '蔬菜' ? '🥬' : (item.category === '肉蛋水产' ? '🥩' : (item.category === '豆制品' ? '🫘' : '🥛')))}}</text>
+        <text class="cat-name">{{item.category}}</text>
+        <text class="cat-count">{{item.items.length}} 种</text>
+      </view>
+      <view wx:for="{{item.items}}" wx:key="_id" class="stock-item" style="animation: slideInRight 0.{{index + 2}}s ease-out;">
+        <view class="row-between">
+          <view class="flex-1">
+            <text class="s-name">{{item.name}}</text>
+            <text class="s-amount ml-8">{{item.currentAmount}}{{item.unit}}</text>
+          </view>
+          <view class="row">
+            <text class="s-time">{{item.updateTimeText}}</text>
+            <text class="adj-btn ml-12" bindtap="showAdjust" data-id="{{item._id}}" data-name="{{item.name}}" data-amount="{{item.currentAmount}}">⚙</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state">
+    <image src="{{mascotSrc}}" mode="aspectFit" class="mascot-img-xl" />
+    <text class="text">粮仓空空如也~</text>
+    <text class="text" style="font-size:24rpx;color:#CCC;">布布一二还没存粮呢</text>
+    <navigator url="/pages/stock-add/stock-add" class="btn-warm mt-16">去采购入库</navigator>
+  </view>
+
+  <!-- 本月消耗汇总 -->
+  <view wx:if="{{monthlyConsumption.length > 0}}" class="card monthly-section">
+    <text class="card-title">📊 本月累计消耗</text>
+    <view class="monthly-list">
+      <view wx:for="{{monthlyConsumption}}" wx:key="name" class="monthly-row">
+        <text class="monthly-name">{{item.name}}</text>
+        <text class="monthly-amount">{{item.amount}}{{item.unit}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="row-between" style="padding:24rpx 24rpx;padding-bottom:calc(24rpx + env(safe-area-inset-bottom));gap:16rpx;">
+    <navigator url="/pages/stock-logs/stock-logs" class="btn-outline" style="flex:1;">📋 查看流水</navigator>
+    <navigator url="/pages/cook-logs/cook-logs" class="btn-primary btn-sm" style="flex:1;">🍳 做菜记录</navigator>
+  </view>
+</view>

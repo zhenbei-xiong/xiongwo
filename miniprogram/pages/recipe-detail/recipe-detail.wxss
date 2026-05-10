@@ -1,0 +1,52 @@
+.container { padding-bottom: 140rpx; }
+
+.detail-header { text-align: center; }
+.detail-name { font-size: 38rpx; font-weight: 700; color: #333; }
+
+.ing-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F7EE;
+}
+.ing-dot { font-size: 28rpx; margin-right: 10rpx; }
+.ing-dot.enough { color: #7BC86C; }
+.ing-dot.short { color: #FFC107; }
+.ing-name { font-size: 28rpx; color: #333; font-weight: 500; }
+.ing-need { font-size: 24rpx; color: #888; }
+.ing-have { font-size: 24rpx; color: #AAA; }
+
+.sauce-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+.sauce-chip {
+  padding: 8rpx 16rpx;
+  background: #FFF8E1;
+  border-radius: 16rpx;
+  font-size: 24rpx;
+  color: #E67E22;
+}
+
+.steps-text { font-size: 28rpx; color: #555; line-height: 48rpx; }
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+  background: #FFF;
+  box-shadow: 0 -2rpx 16rpx rgba(0,0,0,0.04);
+  display: flex;
+}
+
+.btn-disabled {
+  flex: 1;
+  background: #F0F0F0;
+  color: #BBB;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  padding: 18rpx 32rpx;
+  border: none;
+}

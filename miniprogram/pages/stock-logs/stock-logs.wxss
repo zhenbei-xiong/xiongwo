@@ -1,0 +1,39 @@
+.filter-row {
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx 24rpx;
+}
+.filter-btn {
+  padding: 12rpx 22rpx;
+  background: #FFF;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.03);
+}
+
+.log-item {
+  display: flex;
+  align-items: flex-start;
+  background: #FFF;
+  border-radius: 18rpx;
+  padding: 20rpx 24rpx;
+  margin: 0 24rpx 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.02);
+}
+.log-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-top: 8rpx;
+  flex-shrink: 0;
+}
+.log-dot.in  { background: #7BC86C; }
+.log-dot.out { background: #FF8A80; }
+
+.log-name { font-size: 28rpx; font-weight: 500; color: #333; }
+.log-amount { font-size: 28rpx; font-weight: 700; }
+.log-amount.in  { color: #7BC86C; }
+.log-amount.out { color: #FF8A80; }
+.log-extra { font-size: 22rpx; color: #AAA; }
+.log-time { font-size: 20rpx; color: #CCC; }
